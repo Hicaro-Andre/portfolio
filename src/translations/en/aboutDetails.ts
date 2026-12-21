@@ -1,4 +1,7 @@
-const aboutDetails = {
+import type { AboutDetailsTranslation } from "@/types";
+import { teamMembers } from "@/data/aboutProject";
+
+const aboutDetails: AboutDetailsTranslation = {
   sectionAbout: "About the Project",
   sectionFeatures: "Main Features",
   sectionGallery: "Gallery",
@@ -42,7 +45,7 @@ const aboutDetails = {
     2: {
       description: "-",
       // duration: "4 months",
-      team: "2 developer",
+      team: [teamMembers.hicaro, teamMembers.douglas],
       client: "",
       features: [
         "-",
@@ -56,7 +59,7 @@ const aboutDetails = {
     3: {
       description: "-",
       // duration: "4 months",
-      team: "2 developer",
+      team: [teamMembers.hicaro, teamMembers.douglas],
       client: "",
       features: [
         "-",

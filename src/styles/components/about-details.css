@@ -145,8 +145,20 @@
 }
 
 /* Info */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .info p {
-  margin-bottom: 16px;
+  margin: 0;
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--txt-color);
@@ -155,6 +167,109 @@
 .info strong {
   color: var(--color-primary);
   font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Equipe (lista estruturada de membros) */
+.team-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-member {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.team-member:hover {
+  background: rgba(37, 99, 235, 0.06);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.team-member-name {
+  flex: 1 1 120px;
+  min-width: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--txt-heading);
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.team-member-socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.team-social-link {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--txt-color);
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.team-social-link:hover,
+.team-social-link:focus-visible {
+  color: var(--color-primary-light);
+  background: rgba(37, 99, 235, 0.2);
+  border-color: rgba(96, 165, 250, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  outline: none;
+}
+
+[data-theme="light"] .team-member {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(29, 78, 216, 0.14);
+}
+
+[data-theme="light"] .team-member:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+[data-theme="light"] .team-social-link {
+  color: var(--txt-heading);
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(29, 78, 216, 0.2);
+}
+
+[data-theme="light"] .team-social-link:hover,
+[data-theme="light"] .team-social-link:focus-visible {
+  color: var(--color-primary);
+  background: rgba(37, 99, 235, 0.16);
+  border-color: rgba(37, 99, 235, 0.5);
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.15);
 }
 
 /* Galeria */

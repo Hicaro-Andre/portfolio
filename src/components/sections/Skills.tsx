@@ -14,31 +14,31 @@ export default function Skills({}: SkillsProps) {
   const skillsT = t.skills;
 
   const frontendSkills = [
-    { name: "HTML5", percent: "98%", icon: techIcons.html },
-    { name: "CSS3", percent: "95%", icon: techIcons.css },
-    { name: "JavaScript", percent: "82%", icon: techIcons.js },
-    { name: "TypeScript", percent: "80%", icon: techIcons.ts },
-    { name: "React", percent: "85%", icon: techIcons.react },
-    { name: "Next.js", percent: "78%", icon: techIcons.nextjs },
-    { name: "Sass", percent: "90%", icon: techIcons.sass },
-    { name: "Tailwind", percent: "90%", icon: techIcons.tailwind },
+    { name: "HTML5", icon: techIcons.html },
+    { name: "CSS3", icon: techIcons.css },
+    { name: "JavaScript", icon: techIcons.js },
+    { name: "TypeScript", icon: techIcons.ts },
+    { name: "React", icon: techIcons.react },
+    { name: "Next.js", icon: techIcons.nextjs },
+    { name: "Sass", icon: techIcons.sass },
+    { name: "Tailwind", icon: techIcons.tailwind },
   ];
 
   const backendSkills = [
-    { name: "Node.js", percent: "90%", icon: techIcons.node },
-    { name: "Express", percent: "90%", icon: techIcons.express },
-    { name: "NestJS", percent: "50%", icon: techIcons.nestjs },
-    { name: "Prisma", percent: "50%", icon: techIcons.prisma },
-    { name: "PostgreSQL", percent: "60%", icon: techIcons.postgresql },
-    { name: "MongoDB", percent: "75%", icon: techIcons.mongo },
-    { name: "Firebase", percent: "80%", icon: techIcons.firebase },
+    { name: "Node.js", icon: techIcons.node },
+    { name: "Express", icon: techIcons.express },
+    { name: "NestJS", icon: techIcons.nestjs },
+    { name: "Prisma", icon: techIcons.prisma },
+    { name: "PostgreSQL", icon: techIcons.postgresql },
+    { name: "MongoDB", icon: techIcons.mongo },
+    { name: "Firebase", icon: techIcons.firebase },
   ];
 
   const toolSkills = [
-    { name: "GitHub", percent: "95%", icon: techIcons.github },
-    { name: "Git", percent: "92%", icon: techIcons.git },
-    { name: "Docker", percent: "80%", icon: techIcons.docker },
-    { name: "Storyblok", percent: "88%", icon: techIcons.storyblok },
+    { name: "GitHub", icon: techIcons.github },
+    { name: "Git", icon: techIcons.git },
+    { name: "Docker", icon: techIcons.docker },
+    { name: "Storyblok", icon: techIcons.storyblok },
   ];
 
   return (
@@ -70,24 +70,12 @@ export default function Skills({}: SkillsProps) {
           </div>
 
           <ul className="skills-list">
-            {frontendSkills.map((skill, index) => (
-              <li className="skill-item" key={index}>
-                <div className="skill-top">
-                  <span className="skill-name">
-                    {skill.icon}
-                    {skill.name}
-                  </span>
-                  <span className="skill-percent">{skill.percent}</span>
-                </div>
-                <div className="progress-bar">
-                  <motion.div
-                    className="progress-fill"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: skill.percent }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  />
-                </div>
+            {frontendSkills.map((skill) => (
+              <li className="skill-item" key={skill.name}>
+                <span className="skill-name">
+                  {skill.icon}
+                  {skill.name}
+                </span>
               </li>
             ))}
           </ul>
@@ -107,24 +95,12 @@ export default function Skills({}: SkillsProps) {
           </div>
 
           <ul className="skills-list">
-            {backendSkills.map((skill, index) => (
-              <li className="skill-item" key={index}>
-                <div className="skill-top">
-                  <span className="skill-name">
-                    {skill.icon}
-                    {skill.name}
-                  </span>
-                  <span className="skill-percent">{skill.percent}</span>
-                </div>
-                <div className="progress-bar">
-                  <motion.div
-                    className="progress-fill"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: skill.percent }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  />
-                </div>
+            {backendSkills.map((skill) => (
+              <li className="skill-item" key={skill.name}>
+                <span className="skill-name">
+                  {skill.icon}
+                  {skill.name}
+                </span>
               </li>
             ))}
           </ul>
@@ -144,24 +120,12 @@ export default function Skills({}: SkillsProps) {
           </div>
 
           <ul className="skills-list">
-            {toolSkills.map((skill, index) => (
-              <li className="skill-item" key={index}>
-                <div className="skill-top">
-                  <span className="skill-name">
-                    {skill.icon}
-                    {skill.name}
-                  </span>
-                  <span className="skill-percent">{skill.percent}</span>
-                </div>
-                <div className="progress-bar">
-                  <motion.div
-                    className="progress-fill"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: skill.percent }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  />
-                </div>
+            {toolSkills.map((skill) => (
+              <li className="skill-item" key={skill.name}>
+                <span className="skill-name">
+                  {skill.icon}
+                  {skill.name}
+                </span>
               </li>
             ))}
           </ul>
@@ -181,56 +145,33 @@ export default function Skills({}: SkillsProps) {
           </div>
 
           <ul className="skills-list">
-            <li className="skill-item">
-              <div className="skill-top">
-                <span className="skill-name">
-                  <img
-                    src="https://flagcdn.com/br.svg"
-                    className="flag"
-                    alt="Brasil"
-                    width="22"
-                    height="16"
-                  />
-                  {skillsT.languageNames.portuguese}
-                </span>
-                <span className="language-level native">
-                  {skillsT.levels.native}
-                </span>
-              </div>
-              <div className="progress-bar">
-                <motion.div
-                  className="progress-fill"
-                  initial={{ width: 0 }}
-                  whileInView={{ width: "100%" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            <li className="skill-item skill-item-language">
+              <span className="skill-name">
+                <img
+                  src="https://flagcdn.com/br.svg"
+                  className="flag"
+                  alt="Brasil"
+                  width="22"
+                  height="16"
                 />
-              </div>
+                {skillsT.languageNames.portuguese}
+              </span>
+              <span className="language-level native">
+                {skillsT.levels.native}
+              </span>
             </li>
 
-            <li className="skill-item">
-              <div className="skill-top">
-                <span className="skill-name">
-                  <img
-                    src="https://flagcdn.com/us.svg"
-                    className="flag"
-                    alt="USA"
-                    width="22"
-                    height="16"
-                  />
-                  {skillsT.languageNames.english}
-                </span>
-                <span className="skill-percent">50%</span>
-              </div>
-              <div className="progress-bar">
-                <motion.div
-                  className="progress-fill"
-                  initial={{ width: 0 }}
-                  whileInView={{ width: "50%" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            <li className="skill-item skill-item-language">
+              <span className="skill-name">
+                <img
+                  src="https://flagcdn.com/us.svg"
+                  className="flag"
+                  alt="USA"
+                  width="22"
+                  height="16"
                 />
-              </div>
+                {skillsT.languageNames.english}
+              </span>
             </li>
           </ul>
         </motion.div>

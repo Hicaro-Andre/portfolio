@@ -85,7 +85,7 @@ export default function Hero({}: Props) {
               {heroT.buttons.projects}
             </a>
 
-            <a href="/hicaro-cv.pdf" download className="btn secondary">
+            <a href="/Currículo - Hicaro ATUALIZADO.pdf" download className="btn secondary">
               {heroT.buttons.cv}
             </a>
           </div>

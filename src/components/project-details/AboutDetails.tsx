@@ -1,18 +1,35 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { FaCogs } from "react-icons/fa";
+import {
+  FaCogs,
+  FaInstagram,
+  FaLinkedinIn,
+  FaWhatsapp,
+} from "react-icons/fa";
+import type { IconType } from "react-icons";
 import "@/styles/components/about-details.css";
 import { aboutProjects } from "@/data/aboutProject";
 import { projects } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
-import type { Tech, Language } from "@/types";
+import type { Tech, Language, SocialPlatform, ProjectTeam } from "@/types";
 
 type Props = {
   language?: Language;
 };
 
+const SOCIAL_PLATFORMS: SocialPlatform[] = ["whatsapp", "instagram", "linkedin"];
+
+const SOCIAL_CONFIG: Record<
+  SocialPlatform,
+  { icon: IconType; labelPt: string; labelEn: string }
+> = {
+  whatsapp: { icon: FaWhatsapp, labelPt: "WhatsApp", labelEn: "WhatsApp" },
+  instagram: { icon: FaInstagram, labelPt: "Instagram", labelEn: "Instagram" },
+  linkedin: { icon: FaLinkedinIn, labelPt: "LinkedIn", labelEn: "LinkedIn" },
+};
+
 export default function AboutDetails({}: Props) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const aboutDetailsT = t.aboutDetails;
   const projectsT = t.projects;
 
@@ -20,8 +37,16 @@ export default function AboutDetails({}: Props) {
   const numId = Number(id);
 
   const aboutBase = aboutProjects.find((a) => a.id === numId);
-  const aboutTranslation = aboutDetailsT.items[numId as keyof typeof aboutDetailsT.items] ?? {};
+  const aboutTranslation = aboutDetailsT.items[numId];
   const about = aboutBase ? { ...aboutBase, ...aboutTranslation } : null;
+
+  const resolvedTeam: ProjectTeam | undefined = Array.isArray(
+    aboutTranslation?.team
+  )
+    ? aboutTranslation.team
+    : Array.isArray(aboutBase?.team)
+      ? aboutBase.team
+      : (aboutTranslation?.team ?? aboutBase?.team);
 
   const projectBase = projects.find((proj) => proj.id === numId);
   const projectTranslation = projectsT.items[numId as keyof typeof projectsT.items] as
@@ -159,23 +184,73 @@ export default function AboutDetails({}: Props) {
             <h4>{aboutDetailsT.sectionInfo}</h4>
 
             <div className="info">
-              <p>
+              <div className="info-item">
                 <strong>{aboutDetailsT.labelDuration}</strong>
-                <br />
-                {about.duration}
-              </p>
+                <p>{about.duration}</p>
+              </div>
 
-              <p>
+              <div className="info-item">
                 <strong>{aboutDetailsT.labelTeam}</strong>
-                <br />
-                {about.team}
-              </p>
 
-              <p>
+                {Array.isArray(resolvedTeam) && resolvedTeam.length > 0 ? (
+                  <ul className="team-list">
+                    {resolvedTeam.map((member, index) => {
+                      const socialEntries = SOCIAL_PLATFORMS.map((platform) => ({
+                        platform,
+                        url: member.socials?.[platform]?.trim(),
+                      })).filter(
+                        (entry): entry is { platform: SocialPlatform; url: string } =>
+                          Boolean(entry.url)
+                      );
+
+                      return (
+                        <li
+                          className="team-member"
+                          key={`${member.name}-${index}`}
+                        >
+                          <span className="team-member-name">
+                            {member.name}
+                          </span>
+
+                          {socialEntries.length > 0 && (
+                            <div className="team-member-socials">
+                              {socialEntries.map(({ platform, url }) => {
+                                const config = SOCIAL_CONFIG[platform];
+                                const Icon = config.icon;
+                                const label =
+                                  language === "en"
+                                    ? `${member.name}'s ${config.labelEn}`
+                                    : `${config.labelPt} de ${member.name}`;
+
+                                return (
+                                  <a
+                                    key={platform}
+                                    href={url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="team-social-link"
+                                    aria-label={label}
+                                    title={label}
+                                  >
+                                    <Icon aria-hidden="true" />
+                                  </a>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : (
+                  <p>{typeof resolvedTeam === "string" ? resolvedTeam : ""}</p>
+                )}
+              </div>
+
+              <div className="info-item">
                 <strong>{aboutDetailsT.labelClient}</strong>
-                <br />
-                {about.client}
-              </p>
+                <p>{about.client}</p>
+              </div>
             </div>
           </div>
         </div>

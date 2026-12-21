@@ -1,4 +1,7 @@
-const aboutDetails = {
+import type { AboutDetailsTranslation } from "@/types";
+import { teamMembers } from "@/data/aboutProject";
+
+const aboutDetails: AboutDetailsTranslation = {
   sectionAbout: "Sobre o Projeto",
   sectionFeatures: "Principais Funcionalidades",
   sectionGallery: "Galeria",
@@ -16,7 +19,7 @@ const aboutDetails = {
     1: {
       description: "Projeto desenvolvido como protótipo de redesign do site da Rede NAVE, no contexto do curso Bolsa Futuro Digital (SOFTEX), como projeto integrador. A proposta tem foco na modernização da experiência digital, usabilidade e performance. A aplicação foi construída com tecnologias modernas e arquitetura baseada em componentes, visando maior organização e escalabilidade. Como diferencial, integra o Storyblok como CMS headless, permitindo gerenciar e atualizar conteúdos de forma dinâmica e independente do código, facilitando a manutenção e evolução da plataforma.",
       duration: "2 meses",
-      team: "3 desenvolvedores",
+      team: [teamMembers.hicaro, teamMembers.luana, teamMembers.roselia],
       client: "Rede Nave",
       features: [
         "Interface moderna e responsiva, adaptada para diferentes dispositivos",
@@ -45,8 +48,8 @@ const aboutDetails = {
     2: {
       description: "",
       // duration: "4 meses",
-      team: "2 desenvolvedor",
-      client: "",
+      team: [teamMembers.hicaro, teamMembers.douglas],
+      client: "DoctorPie",
       features: [
         "-",
         "-",
@@ -60,7 +63,7 @@ const aboutDetails = {
     3: {
       description: "-",
       // duration: "4 meses",
-      team: "2 desenvolvedor",
+      team: [teamMembers.hicaro, teamMembers.douglas],
       client: "",
       features: [
         "-",

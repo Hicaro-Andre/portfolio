@@ -50,6 +50,42 @@ export interface FormationItem {
   certificateImage: string;
 }
 
+export type SocialPlatform = "whatsapp" | "instagram" | "linkedin";
+
+export type TeamMemberSocials = Partial<Record<SocialPlatform, string>>;
+
+export interface TeamMember {
+  name: string;
+  socials?: TeamMemberSocials;
+}
+
+export type ProjectTeam = string | TeamMember[];
+
+export interface AboutDetailsItem {
+  description: string;
+  duration?: string;
+  team?: ProjectTeam;
+  client?: string;
+  features: string[];
+  imagesDescription: string[];
+}
+
+export interface AboutDetailsTranslation {
+  sectionAbout: string;
+  sectionFeatures: string;
+  sectionGallery: string;
+  btnGallery: string;
+  sectionStatus: string;
+  sectionTechs: string;
+  sectionInfo: string;
+  labelDuration: string;
+  labelTeam: string;
+  labelClient: string;
+  noStatus: string;
+  defaultImageDesc: string;
+  items: Record<number, AboutDetailsItem>;
+}
+
 export interface AboutProjectData {
   id: number;
   images: string[];
@@ -57,6 +93,6 @@ export interface AboutProjectData {
   description?: string;
   features?: string[];
   duration?: string;
-  team?: string;
+  team?: ProjectTeam;
   client?: string;
 }
